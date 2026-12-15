@@ -1,0 +1,25 @@
+/* HOVER: pointer-only interactions (nav, buttons, cards, panels, form). Touch devices unaffected. */
+@media (hover:hover) and (pointer:fine){button,a.btn,.as,.k,.sr{cursor:pointer}
+nav b{transition:letter-spacing .3s,color .3s;cursor:default}nav b:hover{letter-spacing:.06em;color:var(--acc)}
+nav .l a{position:relative;transition:color .25s}nav .l a::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:2px;background:var(--acc);transform:scaleX(0);transform-origin:left;transition:transform .3s}nav .l a:hover{color:var(--acc)}nav .l a:hover::after{transform:scaleX(1)}
+.btn{transition:transform .25s,box-shadow .25s,filter .25s,background .25s,color .25s,border-color .25s}.btn:hover{transform:translateY(-3px);box-shadow:0 10px 28px -8px var(--acc);filter:brightness(1.07)}.btn:active{transform:translateY(0)}.btn.o:hover{background:var(--acc);color:var(--ink);border-color:var(--acc)}
+.skip{transition:color .25s,letter-spacing .25s}.skip:hover{color:var(--acc);letter-spacing:.04em}
+.bt button{transition:color .2s}.bt button:not(.on):hover{color:var(--acc)}
+.pstats>div{transition:transform .25s}.pstats>div:hover{transform:translateY(-3px)}.pstats>div:hover b{color:var(--acc)}
+.pfeat li{transition:transform .25s}.pfeat li:hover{transform:translateX(6px)}.pfeat li:hover b{color:var(--acc)}
+.sch,.sbd span{transition:color .25s,border-color .25s}.sch:hover,.sbd span:hover{color:var(--acc);border-color:var(--acc)}
+.pinc span{transition:color .2s,transform .2s}.pinc span:hover{color:var(--acc);transform:translateY(-2px)}
+.as .n,.sr .ic{transition:transform .3s,border-color .3s}.as:hover .n{transform:scale(1.08);border-color:var(--acc)}.sr:hover .ic{transform:scale(1.1) rotate(-4deg)}
+.sr .mo li{transition:transform .2s,color .2s}.sr .mo li:hover{transform:translateX(4px);color:var(--fg)}
+.txi{transition:background .2s}.txs,.txf,.astage,.svis,.aout{transition:box-shadow .35s}.txs:hover,.txf:hover,.astage:hover,.svis:hover,.aout:hover{box-shadow:0 20px 56px -28px var(--acc)}
+.x{transition:transform .3s,color .2s}.x:hover{transform:rotate(90deg);color:var(--acc)}
+dialog input,dialog select{transition:border-color .2s,box-shadow .2s}dialog input:hover,dialog select:hover{border-color:var(--acc)}dialog input:focus,dialog select:focus{box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 25%,transparent)}
+.pc:not(.f):hover,.k:hover,.sr:hover,.as:hover,.c:hover{background-image:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),color-mix(in srgb,var(--acc) 14%,transparent),transparent 70%)}.txs:hover{background-image:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),color-mix(in srgb,#C9FF62 14%,transparent),transparent 70%),radial-gradient(120% 90% at 50% 0%,#2c363c 0%,#171A1D 72%)}}
+@media (prefers-reduced-motion:reduce){.btn:hover,.pstats>div:hover,.pfeat li:hover,.pinc span:hover,.x:hover,.sr .mo li:hover,.as:hover .n,.sr:hover .ic{transform:none}}
+
+/* MOVEMENT: magnetic buttons, card lean, parallax */
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){#gl{scale:1.05}
+.pc .stage{overflow:hidden}.pc .stage canvas{scale:1.06;translate:calc(var(--px,0)*-9px) calc(var(--py,0)*-9px)}
+.sr .ic,.as .n{translate:calc(var(--px,0)*5px) calc(var(--py,0)*5px)}
+.st h1,.st h2,.st p{translate:calc(var(--gx,0)*-10px) calc(var(--gy,0)*-6px)}
+.t,.tag{translate:calc(var(--gx,0)*6px) calc(var(--gy,0)*4px)}}

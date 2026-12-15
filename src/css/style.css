@@ -1,0 +1,40 @@
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#171A1D;--fg:#E8EAE6;--mut:#9aa3a8;--card:#30363B;--card2:#22272b;--lime:#C9FF62;--acc:#C9FF62;--ink:#171A1D;--line:rgba(232,234,230,.12);color-scheme:dark}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#f1f3ee;--fg:#171A1D;--mut:#5d666b;--card:#ffffff;--card2:#e8ebe4;--acc:#3f6d00;--line:rgba(23,26,29,.14);color-scheme:light}}
+:root[data-theme="light"]{--bg:#f1f3ee;--fg:#171A1D;--mut:#5d666b;--card:#ffffff;--card2:#e8ebe4;--acc:#3f6d00;--line:rgba(23,26,29,.14);color-scheme:light}
+:root[data-theme="dark"]{--bg:#171A1D;--fg:#E8EAE6;--mut:#9aa3a8;--card:#30363B;--card2:#22272b;--acc:#C9FF62;--line:rgba(232,234,230,.12);color-scheme:dark}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 "Helvetica Neue",Arial,sans-serif}
+#gl{position:fixed;inset:0;width:100%;height:100%;z-index:0}
+nav{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:14px 5vw;font-size:14px;background:linear-gradient(var(--bg),transparent)}
+nav b{letter-spacing:.3em;font-size:18px}nav a{color:var(--fg);text-decoration:none;margin-left:22px;opacity:.8}
+.btn{display:inline-block;background:var(--lime);color:var(--ink);border:0;border-radius:99px;padding:13px 26px;font-weight:600;font-size:15px;cursor:pointer;text-decoration:none}
+.btn.o{background:none;color:var(--fg);border:1px solid var(--line)}
+.tag{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--acc)}
+h2.t{font-size:clamp(30px,4.5vw,54px);line-height:1.05;letter-spacing:-.025em;margin:10px 0 14px}
+.mut{color:var(--mut)}
+.up{color:var(--acc)}
+footer{position:relative;z-index:2;background:var(--bg);padding:30px 5vw;border-top:1px solid var(--line);color:var(--mut);font-size:14px;text-align:center}
+dialog{background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:22px;padding:30px;max-width:440px;width:92vw}
+dialog::backdrop{background:rgba(0,0,0,.6)}
+dialog h3{margin:0 0 16px;font-size:26px}
+dialog label{display:block;font-size:13px;color:var(--mut);margin-bottom:12px}
+dialog input,dialog select{display:block;width:100%;margin-top:5px;padding:11px 13px;border-radius:12px;border:1px solid var(--line);background:var(--card2);color:var(--fg);font:inherit}
+dialog .x{position:absolute;right:14px;top:10px;background:none;border:0;color:var(--mut);font-size:26px;cursor:pointer}
+.prog{position:fixed;left:0;right:0;top:0;height:3px;z-index:30}
+.prog i{display:block;height:100%;background:var(--lime);transform:scaleX(0);transform-origin:left}
+.skip{position:absolute;right:5vw;top:84px;color:var(--mut);font-size:13px;text-decoration:none}
+
+/* livelier page palette: fresh lime-mint light theme, deep navy dark theme, soft colour glows on every section */
+:root{--bg:#0c1a2d;--card:#1a2b45;--card2:#122039;--line:rgba(232,234,230,.14)}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#e9f6d8;--card:#ffffff;--card2:#d9ecc0;--line:rgba(23,40,10,.16)}}
+:root[data-theme="light"]{--bg:#e9f6d8;--card:#ffffff;--card2:#d9ecc0;--line:rgba(23,40,10,.16)}
+:root[data-theme="dark"]{--bg:#0c1a2d;--card:#1a2b45;--card2:#122039;--line:rgba(232,234,230,.14)}
+.sec{background:radial-gradient(55% 45% at 92% 0%,color-mix(in srgb,var(--acc) 20%,transparent),transparent 72%),radial-gradient(50% 40% at 0% 100%,rgba(70,130,255,.16),transparent 72%),var(--bg)}
+
+/* site-wide WebGL background: sections turn translucent so the fixed canvas shows through */
+.sec{background:radial-gradient(55% 45% at 92% 0%,color-mix(in srgb,var(--acc) 14%,transparent),transparent 72%),color-mix(in srgb,var(--bg) 50%,transparent)}
+footer{background:color-mix(in srgb,var(--bg) 82%,transparent)}
+#finfx{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;display:block}
+/* let the fixed WebGL backgrounds show through every section (body prefix beats the later .sec rule) */
+body .sec{background:color-mix(in srgb,var(--bg) 20%,transparent)}
+body footer{background:color-mix(in srgb,var(--bg) 70%,transparent)}
